@@ -39,9 +39,8 @@ in {
     tmuxp
     pkgs-unstable.zig_0_15 pkgs-unstable.zls_0_15 gnumake
     jetbrains.idea
-    pkgs-unstable.gleam erlang rebar3 inotify-tools
-    # roc
-    koka
+    # pkgs-unstable.gleam erlang rebar3 inotify-tools
+    roc
     obs-studio vlc
     yt-dlp
     xournalpp
