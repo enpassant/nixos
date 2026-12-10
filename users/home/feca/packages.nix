@@ -12,7 +12,7 @@ in {
     libsixel
     vim-full neovim nodejs-slim
     lazygit
-    silver-searcher fzf atuin dust
+    fzf atuin dust
     wl-clipboard xclip
     wlogout
     gotop htop bottom
@@ -38,7 +38,7 @@ in {
     vhs gum confetty slides graph-easy glow cowsay
     tmuxp
     pkgs-unstable.zig_0_15 pkgs-unstable.zls_0_15 gnumake
-    jetbrains.idea
+    intellij-idea
     # pkgs-unstable.gleam erlang rebar3 inotify-tools
     roc
     obs-studio vlc
