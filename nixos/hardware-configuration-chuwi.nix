@@ -52,6 +52,22 @@
   # networking.interfaces.enp2s0.useDHCP = lib.mkDefault true;
   # networking.interfaces.wlp4s0.useDHCP = lib.mkDefault true;
 
+  services.nix-serve = {
+    enable = true;
+    package = pkgs.nix-serve-ng;
+    secretKeyFile = "/var/secrets/nix-cache-priv-key";
+  };
+
+  nix.settings = {
+    substituters = lib.mkBefore [
+      "http://blitzwolf.telekom.ip:5000"
+    ];
+    trusted-public-keys = [
+      "blitzwolf-1:1aMmoYzGLgCiA3TkzcMyCGapLqNbY0PClgxG2qzW4oo="
+    ];
+    trusted-users = [ "root" "feca" ];
+  };
+
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }

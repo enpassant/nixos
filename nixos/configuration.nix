@@ -292,7 +292,7 @@ BrowseProtocols all
   # networking.firewall.enable = false;
   networking.firewall = {
     enable = true;
-    allowedTCPPorts = [ 3000 1080 1443 8080 9090 9999 8200 1025 ];
+    allowedTCPPorts = [ 3000 1080 1443 8080 9090 9999 8200 1025 5000 ];
     allowedUDPPorts = [ 1900 51820 ];
   };
 
@@ -313,14 +313,6 @@ BrowseProtocols all
   system.stateVersion = "23.11"; # Did you read the comment?
 
   nix.settings = {
-    substituters = lib.mkBefore [
-      "http://chuwi.telekom.ip:5000"
-      # "https://cache.nixos.org/"
-    ];
-    trusted-public-keys = [
-      "chuwi-1:mzW6KGyFkdqMKbRoziAvXc8T33x9Rask+y/fUQZ/Cgc="
-    ];
-    trusted-users = [ "root" "feca" ];
     experimental-features = [ "nix-command" "flakes" ];
     max-jobs = 8;
   };

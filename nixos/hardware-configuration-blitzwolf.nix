@@ -41,6 +41,22 @@
     };
   };
 
+  services.nix-serve = {
+    enable = true;
+    package = pkgs.nix-serve-ng;
+    secretKeyFile = "/var/secrets/nix-cache-priv-key";
+  };
+
+  nix.settings = {
+    substituters = lib.mkBefore [
+      "http://chuwi.telekom.ip:5000"
+    ];
+    trusted-public-keys = [
+      "chuwi-1:mzW6KGyFkdqMKbRoziAvXc8T33x9Rask+y/fUQZ/Cgc="
+    ];
+    trusted-users = [ "root" "feca" ];
+  };
+
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }
