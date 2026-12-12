@@ -198,6 +198,7 @@ BrowseProtocols all
   environment.systemPackages = with pkgs; [
     lf
     helix
+    wakeonlan
     tmux
     mc
     pulseaudio
@@ -312,8 +313,14 @@ BrowseProtocols all
   system.stateVersion = "23.11"; # Did you read the comment?
 
   nix.settings = {
-    # substituters = ["https://hyprland.cachix.org"];
-    # trusted-public-keys = ["hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="];
+    substituters = lib.mkBefore [
+      "http://chuwi.telekom.ip:5000"
+      # "https://cache.nixos.org/"
+    ];
+    trusted-public-keys = [
+      "chuwi-1:mzW6KGyFkdqMKbRoziAvXc8T33x9Rask+y/fUQZ/Cgc="
+    ];
+    trusted-users = [ "root" "feca" ];
     experimental-features = [ "nix-command" "flakes" ];
     max-jobs = 8;
   };

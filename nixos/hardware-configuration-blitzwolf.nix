@@ -34,6 +34,12 @@
   networking.useDHCP = lib.mkDefault true;
   # networking.interfaces.eno1.useDHCP = lib.mkDefault true;
   # networking.interfaces.wlp1s0.useDHCP = lib.mkDefault true;
+  networking.interfaces.eno1.wakeOnLan.enable = true;
+  networking.networkmanager.settings = {
+    connection = {
+      "802-3-ethernet.wake-on-lan" = "magic";
+    };
+  };
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
