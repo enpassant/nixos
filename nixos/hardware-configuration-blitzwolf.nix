@@ -26,37 +26,4 @@
   swapDevices =
     [ { device = "/dev/disk/by-uuid/530210e6-dc5f-46aa-9fb9-d15ffdbe47f7"; }
     ];
-
-  # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
-  # (the default) this is the recommended approach. When using systemd-networkd it's
-  # still possible to use this option, but it's recommended to use it in conjunction
-  # with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
-  networking.useDHCP = lib.mkDefault true;
-  # networking.interfaces.eno1.useDHCP = lib.mkDefault true;
-  # networking.interfaces.wlp1s0.useDHCP = lib.mkDefault true;
-  networking.interfaces.eno1.wakeOnLan.enable = true;
-  networking.networkmanager.settings = {
-    connection = {
-      "802-3-ethernet.wake-on-lan" = "magic";
-    };
-  };
-
-  services.nix-serve = {
-    enable = true;
-    package = pkgs.nix-serve-ng;
-    secretKeyFile = "/var/secrets/nix-cache-priv-key";
-  };
-
-  nix.settings = {
-    substituters = lib.mkBefore [
-      "http://chuwi.telekom.ip:5000"
-    ];
-    trusted-public-keys = [
-      "chuwi-1:mzW6KGyFkdqMKbRoziAvXc8T33x9Rask+y/fUQZ/Cgc="
-    ];
-    trusted-users = [ "root" "feca" ];
-  };
-
-  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }

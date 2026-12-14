@@ -1,6 +1,6 @@
 {
   vm = "niri";
-  hardware = "-blitzwolf";
+  hardware = "blitzwolf";
   hostname = "blitzwolf";
   libreOffice = true;
 }

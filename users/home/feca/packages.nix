@@ -37,9 +37,9 @@ in {
     brightnessctl
     vhs gum confetty slides graph-easy glow cowsay
     tmuxp
-    pkgs-unstable.zig_0_15 pkgs-unstable.zls_0_15 gnumake
+    zig zls gnumake
     intellij-idea
-    # pkgs-unstable.gleam erlang rebar3 inotify-tools
+    # gleam erlang rebar3 inotify-tools
     roc
     obs-studio vlc
     yt-dlp
@@ -49,8 +49,8 @@ in {
     xwayland-satellite
     xdg-desktop-portal-gnome
     blesh
-    pkgs-unstable.iwe graphviz
-    pkgs-unstable.codex
+    iwe graphviz
+    codex
   ] ++ (if libreOffice == true then
   [
     libreoffice-qt

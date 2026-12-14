@@ -1,5 +1,5 @@
 {
   vm = "niri";
-  hardware = "-chuwi";
+  hardware = "chuwi";
   hostname = "chuwi";
 }

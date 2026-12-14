@@ -1,6 +1,6 @@
 {
   vm = "niri";
-  hardware = "-vm";
+  hardware = "vm";
   hostname = "nixos-vm";
   libreOffice = false;
 }

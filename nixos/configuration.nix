@@ -23,7 +23,8 @@ let
 in {
   imports =
     [ # Include the results of the hardware scan.
-      ./hardware-configuration${hardware}.nix
+      ./hardware-configuration-${hardware}.nix
+      ./hardware-${hardware}.nix
     ];
 
   # Bootloader.
@@ -197,6 +198,7 @@ BrowseProtocols all
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     lf
+    ripgrep
     helix
     wakeonlan
     tmux

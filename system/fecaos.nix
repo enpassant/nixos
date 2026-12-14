@@ -1,6 +1,6 @@
 {
   vm = "niri";
-  hardware = "-fecaos";
+  hardware = "fecaos";
   hostname = "fecaos";
   libreOffice = true;
 }

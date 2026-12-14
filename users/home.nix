@@ -1,4 +1,4 @@
-{ config, pkgs, pkgs-unstable, inputs, lib, userSet, ... }:
+{ config, pkgs, inputs, lib, userSet, ... }:
 let
   inherit (userSet)
     username userHome editor
