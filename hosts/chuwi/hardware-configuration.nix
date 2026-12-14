@@ -4,6 +4,28 @@
 { config, lib, pkgs, modulesPath, ... }:
 
 {
+  imports =
+    [ (modulesPath + "/installer/scan/not-detected.nix")
+    ];
+
+  boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "thunderbolt" "usbhid" "usb_storage" "sd_mod" ];
+  boot.initrd.kernelModules = [ ];
+  boot.kernelModules = [ ];
+  boot.extraModulePackages = [ ];
+
+  fileSystems."/" =
+    { device = "/dev/disk/by-uuid/80fbbf9e-d83e-4728-81b6-9eda0a326305";
+      fsType = "ext4";
+    };
+
+  fileSystems."/boot" =
+    { device = "/dev/disk/by-uuid/F8F0-E8FE";
+      fsType = "vfat";
+      options = [ "fmask=0077" "dmask=0077" ];
+    };
+
+  swapDevices = [ ];
+
   # fileSystems."/home/feca/projects" = {
   #   device = "feca@blitzwolf:/home/feca/projects";
   #   fsType = "sshfs";
@@ -29,30 +51,6 @@
   # networking.interfaces.eno1.useDHCP = lib.mkDefault true;
   # networking.interfaces.enp2s0.useDHCP = lib.mkDefault true;
   # networking.interfaces.wlp4s0.useDHCP = lib.mkDefault true;
-  
-  networking.interfaces.eno1.wakeOnLan.enable = true;
-  networking.networkmanager.settings = {
-    connection = {
-      "802-3-ethernet.wake-on-lan" = "magic";
-    };
-  };
-
-  services.nix-serve = {
-    enable = true;
-    package = pkgs.nix-serve-ng;
-    secretKeyFile = "/var/secrets/nix-cache-priv-key";
-  };
-
-  nix.settings = {
-    substituters = lib.mkBefore [
-      "http://blitzwolf.telekom.ip:5000"
-      "https://cache.nixos.org"
-    ];
-    trusted-public-keys = [
-      "blitzwolf-1:1aMmoYzGLgCiA3TkzcMyCGapLqNbY0PClgxG2qzW4oo="
-    ];
-    trusted-users = [ "root" "feca" ];
-  };
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

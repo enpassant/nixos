@@ -23,8 +23,8 @@ let
 in {
   imports =
     [ # Include the results of the hardware scan.
-      ./hardware-configuration-${hardware}.nix
-      ./hardware-${hardware}.nix
+      ./${hardware}/hardware-configuration.nix
+      ./${hardware}/hardware.nix
     ];
 
   # Bootloader.

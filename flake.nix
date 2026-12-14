@@ -47,7 +47,7 @@
           sysSet = (import ./system/nixos-sdc6.nix) //
             (import ./system/nixos.nix);
         };
-        modules = [ nixos/configuration.nix ];
+        modules = [ hosts/configuration.nix ];
       };
       fecaos = lib.nixosSystem {
         specialArgs = {
@@ -56,7 +56,7 @@
           sysSet = (import ./system/fecaos.nix) //
             (import ./system/nixos.nix);
         };
-        modules = [ nixos/configuration.nix ];
+        modules = [ hosts/configuration.nix ];
       };
       blitzwolf = lib.nixosSystem {
         specialArgs = {
@@ -65,7 +65,7 @@
           sysSet = (import ./system/blitzwolf.nix) //
             (import ./system/nixos.nix);
         };
-        modules = [ nixos/configuration.nix ];
+        modules = [ hosts/configuration.nix ];
       };
       chuwi = lib.nixosSystem {
         specialArgs = {
@@ -74,7 +74,7 @@
           sysSet = (import ./system/chuwi.nix) //
             (import ./system/nixos.nix);
         };
-        modules = [ nixos/configuration.nix ];
+        modules = [ hosts/configuration.nix ];
       };
       nixos-vm = lib.nixosSystem {
         specialArgs = {
@@ -83,7 +83,7 @@
           sysSet = (import ./system/nixos-vm.nix) //
             (import ./system/nixos.nix);
         };
-        modules = [ nixos/configuration.nix ];
+        modules = [ hosts/configuration.nix ];
       };
     };
     homeConfigurations = {
